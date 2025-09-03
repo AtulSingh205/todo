@@ -1,36 +1,41 @@
+
 import React, { useState } from 'react'
 
 const App = () => {
-  const [todo, settodo] = useState([])
-  const [storetodo, setstore] = useState({Id:0,text:""})
-
-  function handeliput(e) {
-    e.preventDefault()
-    console.log(e)
-    let id=Date.now()
-    settodo([...todo, {...storetodo,Id:id}])
-    // setstore("")
+  const [todo, settodo] = useState({ Id: 0, text: "" })
+  const [storetodo, setstore] = useState([])
+  function handelform(e) {
+    let id = Date.now()
+    setstore([...storetodo, { ...todo, Id: id }])
+  }
+  function remove(id){
+    setstore(storetodo.filter((itm)=>itm.Id!=id))
   }
 
   return (
-    
-    <div className="gap-5 h-screen w-screen flex  items-center justify-center bg-gradient-to-r from-blue-500 via-blue-600 to-blue-800">
-      <div >
-        <input className='h-12 w-42 border-2' type='text' placeholder='type text' onChange={(e) => setstore({...storetodo,text:e.target.value})}></input>
-        <button className='  h-12 w-12 bg-blue-900 text-amber-50' onClick={handeliput}>Add</button>
-         {
-          todo.length>0&&(
-            <div>
-              {todo.map((itm)=>(
-                   <h1 key={itm.Id}>{itm.text}</h1>
-              ))}
-            </div>
-          )
-      }
+    <div className='h-screen w-screen bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 flex  items-center justify-center '>
+      <div className=' h-[250px] w-[350px] bg-gradient-to-r from-fuchsia-50 via-fuchsia-100 to-fuchsia-200 rounded-2xl flex flex-col items-center justify-center gap-2'>
+        <div className='flex gap-3  sticky top-0'>
+            <input value={todo.text} className='mb- h-12 w-44 border-2 rounded-2xl' type='text' placeholder='type txt' onChange={(e) => settodo({ ...todo, text: e.target.value })}></input>
+        <button className='mb- h-12 w-20 bg-blue-500 rounded-2xl' onClick={handelform} >Add</button>
+        </div>
+      <div className="flex-1 overflow-auto space-y-2"></div>
+        {storetodo.length > 0 && (
+            storetodo.map((itm) => (
+                    <div key={itm.Id} className='h-15 w-60 bg-black rounded-2xl'>
+              <div className='flex items-center justify-between '>
+                <h1 className='text-amber-50 p-4' >{itm.text}</h1>
+                <button className='text-amber-50 p-4' onClick={()=>remove(itm.Id)}>Remove</button>
+              </div>
+               </div>
+            ))
+        )}
+       
       </div>
+
     </div>
-     
   )
+  
 }
 
 export default App
