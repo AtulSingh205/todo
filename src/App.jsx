@@ -5,7 +5,7 @@ const App = () => {
   const [todo, settodo] = useState({ Id: 0, text: "" })
   const [storetodo, setstore] = useState([])
   function handelform(e) {
-    let id = Date.now()
+    let id = Date.now();
     setstore([...storetodo, { ...todo, Id: id }])
   }
   function remove(id){
@@ -28,8 +28,8 @@ const App = () => {
                 <button className='text-amber-50 p-4' onClick={()=>remove(itm.Id)}>Remove</button>
               </div>
                </div>
-            ));
-        )};
+            ))
+        )}
         </div>
        
       </div>
