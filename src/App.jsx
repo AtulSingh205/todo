@@ -14,13 +14,13 @@ const App = () => {
 
   return (
     <div className='h-screen w-screen bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 flex  items-center justify-center '>
-      <div className=' h-[250px] w-[350px] bg-gradient-to-r from-fuchsia-50 via-fuchsia-100 to-fuchsia-200 rounded-2xl flex flex-col items-center justify-center gap-2'>
-        <div className='flex gap-3  sticky top-0'>
+      <div className=' h-[350px] w-[450px] border-2 bg-gradient-to-r from-fuchsia-50 via-fuchsia-100 to-fuchsia-200 rounded-2xl flex flex-col items-center justify-center gap-2'>
+        <div className='flex gap-3  pt-3'>
             <input value={todo.text} className='mb- h-12 w-44 border-2 rounded-2xl' type='text' placeholder='type txt' onChange={(e) => settodo({ ...todo, text: e.target.value })}></input>
         <button className='mb- h-12 w-20 bg-blue-500 rounded-2xl' onClick={handelform} >Add</button>
         </div>
-      <div className="flex-1 overflow-auto space-y-2"></div>
-        {storetodo.length > 0 && (
+      <div className="flex-1 overflow-auto space-y-2">
+        {storetodo.length >= 0 && (
             storetodo.map((itm) => (
                     <div key={itm.Id} className='h-15 w-60 bg-black rounded-2xl'>
               <div className='flex items-center justify-between '>
@@ -28,8 +28,9 @@ const App = () => {
                 <button className='text-amber-50 p-4' onClick={()=>remove(itm.Id)}>Remove</button>
               </div>
                </div>
-            ))
-        )}
+            ));
+        )};
+        </div>
        
       </div>
 
