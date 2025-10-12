@@ -5,11 +5,11 @@ const App = () => {
   const [todo, settodo] = useState({ Id: 0, text: "" })
   const [storetodo, setstore] = useState([])
   function handelform(e) {
-    let id = Date.now();
-    setstore([...storetodo, { ...todo, Id: id }])
+    let id = Date.now()
+    setstore([...storetodo, { ...todo, Id: id }]);
   }
   function remove(id){
-    setstore(storetodo.filter((itm)=>itm.Id!=id))
+    setstore(storetodo.filter((itm)=>itm.Id!=id));
   }
 
   return (
